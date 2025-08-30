@@ -1,5 +1,8 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
+# ==============================================
+# NEXT.JS SPECIFIC
+# ==============================================
 # dependencies
 /node_modules
 /.pnp
@@ -32,6 +35,10 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
 
 # vercel
 .vercel
@@ -39,3 +46,143 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# ==============================================
+# BLOCKCHAIN & HARDHAT SPECIFIC
+# ==============================================
+# Hardhat files
+cache/
+artifacts/
+deployments/
+ignition/modules/.cache/
+ignition/deployments/
+
+# Hardhat network files
+typechain/
+typechain-types/
+
+# Coverage reports
+coverage/
+coverage.json
+
+# Hardhat gas reporter
+.gas-report
+
+# Solidity coverage
+.coverage_artifacts
+.coverage_cache
+.coverage_contracts
+
+# Private keys and wallet files (CRITICAL - NEVER COMMIT THESE)
+*.private
+*.secret
+*privatekey*
+*secretkey*
+wallet.json
+keystore/
+
+# Contract deployment artifacts with sensitive data
+deployments/*/solcInputs/
+contracts/flattened/
+
+# Chain data
+chain-data/
+geth/
+
+# ==============================================
+# DATABASE & UPLOADS
+# ==============================================
+# MongoDB
+*.db
+*.sqlite
+*.sqlite3
+
+# Database dumps
+*.dump
+*.sql
+
+# User uploads
+/uploads/
+/public/uploads/
+/temp/
+/tmp/
+
+# File storage
+*.csv
+*.pdf
+*.doc
+*.docx
+*.zip
+*.tar.gz
+
+# ==============================================
+# IDE & SYSTEM FILES
+# ==============================================
+# VS Code
+.vscode/settings.json
+.vscode/tasks.json
+.vscode/launch.json
+.history/
+
+# WebStorm/PhpStorm
+.idea/
+*.iml
+
+# System files
+Thumbs.db
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+
+# ==============================================
+# SECURITY & CERTIFICATES
+# ==============================================
+# SSL certificates
+*.crt
+*.cer
+*.p7b
+*.pfx
+*.p12
+
+# SSH keys
+id_rsa*
+id_dsa*
+id_ecdsa*
+id_ed25519*
+
+# API Keys (extra security)
+*api-key*
+*secret-key*
+google-credentials.json
+firebase-service-account.json
+
+# ==============================================
+# ANALYTICS & MONITORING
+# ==============================================
+# Bundle analyzer
+.next/analyze/
+bundle-analyzer-report.html
+
+# Lighthouse reports
+lighthouse-report.html
+
+# Gas usage reports
+gas-report.txt
+
+# ==============================================
+# TESTING FRAMEWORKS
+# ==============================================
+# Jest
+jest.config.js.backup
+
+# Cypress
+cypress/screenshots/
+cypress/videos/
+cypress/downloads/
+
+# Playwright
+/test-results/
+/playwright-report/
+/playwright/.cache/
