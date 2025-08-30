@@ -103,7 +103,7 @@ export function SubsidyRequestForm({ onSubmit, onClose }: SubsidyRequestFormProp
                 location: {
                     address: "Address to be provided",
                     city: "City",
-                    state: "State", 
+                    state: "State",
                     pincode: "000000",
                     coordinates: { lat: 0, lng: 0 }
                 },
@@ -145,7 +145,7 @@ export function SubsidyRequestForm({ onSubmit, onClose }: SubsidyRequestFormProp
             }
 
             const result = await response.json();
-            
+
             console.log("Project created successfully:", result);
 
             if (onSubmit) {

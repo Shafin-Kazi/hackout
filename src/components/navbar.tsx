@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { signOut } from "next-auth/react";
 import {
     Bell,
     Settings,
@@ -65,6 +66,17 @@ export function Navbar({ user }: NavbarProps) {
     const disconnectWallet = () => {
         setIsWalletConnected(false);
         setWalletAddress("");
+    };
+
+    const handleLogout = async () => {
+        try {
+            await signOut({
+                callbackUrl: '/auth/login',
+                redirect: true
+            });
+        } catch (error) {
+            console.error('Logout failed:', error);
+        }
     };
 
     return (
@@ -184,7 +196,7 @@ export function Navbar({ user }: NavbarProps) {
                                     </Link>
                                 </DropdownMenuItem>
                                 <DropdownMenuSeparator />
-                                <DropdownMenuItem className="text-red-600">
+                                <DropdownMenuItem onClick={handleLogout} className="text-red-600 cursor-pointer">
                                     <LogOut className="mr-2 h-4 w-4" />
                                     <span>Log out</span>
                                 </DropdownMenuItem>
